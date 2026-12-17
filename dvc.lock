@@ -37,3 +37,27 @@ stages:
       hash: md5
       md5: 58b8bbc7f975ed7a37f641e378090ebf
       size: 3606988
+  feature_engineering:
+    cmd: python src/features/feature_engg.py
+    deps:
+    - path: data/preprocessed/test.csv
+      hash: md5
+      md5: 5fedf093077c83b599fce9a44dfaf7ef
+      size: 901738
+    - path: data/preprocessed/train.csv
+      hash: md5
+      md5: 58b8bbc7f975ed7a37f641e378090ebf
+      size: 3606988
+    - path: src/features/feature_engg.py
+      hash: md5
+      md5: 13e1f51e1aa6928922a77581712f58d2
+      size: 3838
+    outs:
+    - path: data/feature_engg/test-transformed.csv
+      hash: md5
+      md5: bc1ccf6027fb3a0f935642a00eff585f
+      size: 1089304
+    - path: data/feature_engg/train-transformed.csv
+      hash: md5
+      md5: a4b3540ff62b1d8950d210357999e9af
+      size: 4329458

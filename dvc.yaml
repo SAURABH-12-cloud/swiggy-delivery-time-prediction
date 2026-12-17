@@ -14,3 +14,12 @@ stages:
     outs:
     - data/preprocessed/train.csv
     - data/preprocessed/test.csv
+  feature_engineering:
+    cmd: python src/features/feature_engg.py
+    deps:
+    - src/features/feature_engg.py
+    - data/preprocessed/train.csv
+    - data/preprocessed/test.csv
+    outs:
+    - data/feature_engg/train-transformed.csv
+    - data/feature_engg/test-transformed.csv
