@@ -6,3 +6,11 @@ stages:
     - src/data/data_preprocessing.py
     outs:
     - data/raw
+  data_preparation:
+    cmd: python src/data/data_preparation.py
+    deps:
+    - src/data/data_preparation.py
+    - data/raw/cleaned_data.csv
+    outs:
+    - data/preprocessed/train.csv
+    - data/preprocessed/test.csv
