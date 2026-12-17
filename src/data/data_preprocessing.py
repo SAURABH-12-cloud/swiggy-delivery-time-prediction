@@ -181,7 +181,7 @@ def drop_columns(data: pd.DataFrame, columns: list) -> pd.DataFrame:
 
 def perform_data_cleaning(data: pd.DataFrame, saved_data_path: Path) -> None:
     
-    cleaned_data = (
+    df_cleaned = (
         data
         .pipe(change_column_names)
         .pipe(data_cleaning)
@@ -190,10 +190,10 @@ def perform_data_cleaning(data: pd.DataFrame, saved_data_path: Path) -> None:
         .pipe(create_distance_type)
         .pipe(drop_columns,columns=columns_to_drop)
     )
+    return df_cleaned
 
     # save the data
-data_path = os.path.join("data","raw")
-
+df_cleaned = perform_data_cleaning(df, Path("data/raw"))
+data_path = os.path.join("data", "raw")
 os.makedirs(data_path)
-
-df.to_csv(os.path.join(data_path,"cleaned_data.csv"))
+df_cleaned.to_csv(os.path.join(data_path, "cleaned_data.csv"), index=False)

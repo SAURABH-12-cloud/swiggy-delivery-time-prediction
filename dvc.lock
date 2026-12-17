@@ -9,21 +9,21 @@ stages:
       size: 7726618
     - path: src/data/data_preprocessing.py
       hash: md5
-      md5: bcb3135d3ce37eea190906c11a6bd8dd
-      size: 8113
+      md5: ff4037df200c12f12e9b8ff16e8d17b9
+      size: 8211
     outs:
     - path: data/raw
       hash: md5
-      md5: 9cfe4030e4d38ef6d36732253ff1b321.dir
-      size: 8038781
+      md5: 131991ec68efd008d8dac6776345b9e7.dir
+      size: 4508527
       nfiles: 1
   data_preparation:
     cmd: python src/data/data_preparation.py
     deps:
     - path: data/raw/cleaned_data.csv
       hash: md5
-      md5: ddb0a8bc4524c0e6ac21c519bb58f31f
-      size: 8038781
+      md5: 4918716e52fc57babdcd400dfb3c3f29
+      size: 4508527
     - path: src/data/data_preparation.py
       hash: md5
       md5: 9f862c2f8626b42a1e08f3bdbda3c97f
@@ -31,9 +31,9 @@ stages:
     outs:
     - path: data/preprocessed/test.csv
       hash: md5
-      md5: 783f8b26ad6caf1dea92519a10e4b553
-      size: 1608014
+      md5: 5fedf093077c83b599fce9a44dfaf7ef
+      size: 901738
     - path: data/preprocessed/train.csv
       hash: md5
-      md5: 0c60cfdb54d4af130bdce9b7652b431d
-      size: 6431129
+      md5: 58b8bbc7f975ed7a37f641e378090ebf
+      size: 3606988
