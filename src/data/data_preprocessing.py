@@ -4,7 +4,7 @@ from pathlib import Path
 import os
 
 def load_data(data_path: str) -> pd.DataFrame:
-    return pd.read_csv(data_path)
+        return pd.read_csv(data_path)
 
 
 columns_to_drop =  ['rider_id',
