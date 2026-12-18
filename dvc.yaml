@@ -11,6 +11,8 @@ stages:
     deps:
     - src/data/data_preparation.py
     - data/raw/cleaned_data.csv
+    params:
+    - data_preparation.test_size
     outs:
     - data/preprocessed/train.csv
     - data/preprocessed/test.csv
@@ -28,6 +30,8 @@ stages:
     deps:
     - src/models/model_building.py
     - data/feature_engg/train-transformed.csv
+    params:
+    - model_building.Random_Forest
     outs:
     - trained-models/model.pkl
   model_evaluation:
@@ -38,4 +42,5 @@ stages:
     - data/feature_engg/test-transformed.csv
     - data/feature_engg/train-transformed.csv
     metrics:
-    - metrics.json
+    - metrics.json:
+        cache: false

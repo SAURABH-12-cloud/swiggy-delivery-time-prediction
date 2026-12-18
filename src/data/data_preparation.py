@@ -6,8 +6,10 @@ from pathlib import Path
 import os
 
 # fetch the data from data/raw
+test_size = yaml.safe_load(open('params.yaml', 'r'))['data_preparation']['test_size']
+
 cleaned_data = pd.read_csv('./data/raw/cleaned_data.csv')
-train_data, test_data = train_test_split(cleaned_data, test_size=0.2, random_state=42)
+train_data, test_data = train_test_split(cleaned_data, test_size=test_size, random_state=42)
 
 # save the train and test data to data/processed
 
