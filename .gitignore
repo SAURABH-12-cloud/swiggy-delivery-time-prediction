@@ -88,4 +88,3 @@ target/
 # Mypy cache
 .mypy_cache/
 trained-models/model.pkl
-/metrics.json
