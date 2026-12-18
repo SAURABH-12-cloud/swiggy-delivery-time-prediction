@@ -70,10 +70,10 @@ stages:
       size: 4329458
     - path: src/models/model_building.py
       hash: md5
-      md5: 5bd3f9465b40b43ef5528e7d7fbf65d3
-      size: 859
+      md5: 20ce4bcf3cf996166d9a5a6f17ffddcf
+      size: 778
     outs:
     - path: trained-models/model.pkl
       hash: md5
-      md5: 6c4d198c73956cd0068df920ad8f0ae4
-      size: 250216664
+      md5: 5f8f0e25d5569b0d425e2fd7cce3f070
+      size: 313075096

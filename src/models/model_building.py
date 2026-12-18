@@ -10,10 +10,8 @@ import pickle
 
 train_transform_data = pd.read_csv('./data/feature_engg/train-transformed.csv')
 
-X = train_transform_data.drop('time_taken', axis=1)
-y = train_transform_data['time_taken']
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+X_train = train_transform_data.drop('time_taken', axis=1)
+y_train = train_transform_data['time_taken']
 
 rf_model = RandomForestRegressor(
     n_estimators=100,
