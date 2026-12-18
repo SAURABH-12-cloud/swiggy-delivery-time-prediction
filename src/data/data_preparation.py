@@ -13,7 +13,7 @@ train_data, test_data = train_test_split(cleaned_data, test_size=0.2, random_sta
 
 data_path = os.path.join("data","preprocessed")
 
-os.makedirs(data_path)
+os.makedirs(data_path , exist_ok=True)
 
 train_data.to_csv(os.path.join(data_path, "train.csv"), index=False)
 test_data.to_csv(os.path.join(data_path, "test.csv"), index=False)

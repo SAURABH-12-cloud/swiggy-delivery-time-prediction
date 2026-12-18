@@ -195,5 +195,5 @@ def perform_data_cleaning(data: pd.DataFrame, saved_data_path: Path) -> None:
     # save the data
 df_cleaned = perform_data_cleaning(df, Path("data/raw"))
 data_path = os.path.join("data", "raw")
-os.makedirs(data_path)
+os.makedirs(data_path , exist_ok=True)
 df_cleaned.to_csv(os.path.join(data_path, "cleaned_data.csv"), index=False)

@@ -116,7 +116,7 @@ test_trans_df = join_X_and_y(X_test_trans, y_test)
 
 data_path = os.path.join("data","feature_engg")
 
-os.makedirs(data_path)
+os.makedirs(data_path,  exist_ok=True)
 
 train_trans_df.to_csv(os.path.join(data_path, "train-transformed.csv"), index=False)
 test_trans_df.to_csv(os.path.join(data_path, "test-transformed.csv"), index=False)

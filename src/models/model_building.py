@@ -23,7 +23,7 @@ rf_model.fit(X_train, y_train)
 
 #save the model
 # Create models directory
-os.makedirs("./trained-models")
+os.makedirs("./trained-models" , exist_ok=True)
 
 # Save the trained model
 with open("./trained-models/model.pkl", "wb") as file:
