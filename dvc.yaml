@@ -23,3 +23,10 @@ stages:
     outs:
     - data/feature_engg/train-transformed.csv
     - data/feature_engg/test-transformed.csv
+  model_building:
+    cmd: python src/models/model_building.py
+    deps:
+    - src/models/model_building.py
+    - data/feature_engg/train-transformed.csv
+    outs:
+    - trained-models/model.pkl

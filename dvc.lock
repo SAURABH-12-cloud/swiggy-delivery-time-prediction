@@ -61,3 +61,19 @@ stages:
       hash: md5
       md5: a4b3540ff62b1d8950d210357999e9af
       size: 4329458
+  model_building:
+    cmd: python src/models/model_building.py
+    deps:
+    - path: data/feature_engg/train-transformed.csv
+      hash: md5
+      md5: a4b3540ff62b1d8950d210357999e9af
+      size: 4329458
+    - path: src/models/model_building.py
+      hash: md5
+      md5: 5bd3f9465b40b43ef5528e7d7fbf65d3
+      size: 859
+    outs:
+    - path: trained-models/model.pkl
+      hash: md5
+      md5: 6c4d198c73956cd0068df920ad8f0ae4
+      size: 250216664
