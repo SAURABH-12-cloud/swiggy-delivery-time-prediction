@@ -9,8 +9,8 @@ stages:
       size: 7726618
     - path: src/data/data_preprocessing.py
       hash: md5
-      md5: 321d86fabea997d7f588bd6ce09fc943
-      size: 8227
+      md5: 542e88599183d6de62185a1bb9bcee28
+      size: 8324
     outs:
     - path: data/raw
       hash: md5
@@ -26,8 +26,8 @@ stages:
       size: 4508527
     - path: src/data/data_preparation.py
       hash: md5
-      md5: 644d5e94d18d3d5f6902837d1256f5b1
-      size: 702
+      md5: 12e32752d0bd9c4a23c92195cb914229
+      size: 1507
     params:
       params.yaml:
         data_preparation.test_size: 0.25
@@ -53,8 +53,8 @@ stages:
       size: 3379042
     - path: src/features/feature_engg.py
       hash: md5
-      md5: 62832c122269eff1410b446f1011b19b
-      size: 3854
+      md5: f05750084fed91849923713ff6334f76
+      size: 4484
     outs:
     - path: data/feature_engg/test-transformed.csv
       hash: md5
@@ -73,25 +73,25 @@ stages:
       size: 4060457
     - path: src/models/model_building.py
       hash: md5
-      md5: d89f00a74874dbcd0c35ef3bb8f605c4
-      size: 1130
+      md5: 2ff82032e7cc09b1ee41c6cbb98070ec
+      size: 2459
     params:
       params.yaml:
         model_building.Random_Forest:
-          n_estimators: 479
+          n_estimators: 50
           criterion: squared_error
-          max_depth: 17
-          max_features: 1
-          min_samples_split: 9
+          max_depth: 20
+          max_features: 0.5
+          min_samples_split: 6
           min_samples_leaf: 2
-          max_samples: 0.6603673526197066
+          max_samples: 0.7603673526197066
           verbose: 1
           n_jobs: -1
     outs:
     - path: trained-models/model.pkl
       hash: md5
-      md5: 5bf7fe8308329a2480770efb711252ba
-      size: 148441407
+      md5: 3ffb820307a40734abf68396e93e2d5c
+      size: 30961637
   model_evaluation:
     cmd: python src/models/model_eval.py
     deps:
@@ -105,14 +105,14 @@ stages:
       size: 4060457
     - path: src/models/model_eval.py
       hash: md5
-      md5: a586e52173e8f5babddb94286043964e
-      size: 1311
+      md5: c24ebec87e45f521ec70389edc1dae39
+      size: 3135
     - path: trained-models/model.pkl
       hash: md5
-      md5: 5bf7fe8308329a2480770efb711252ba
-      size: 148441407
+      md5: 3ffb820307a40734abf68396e93e2d5c
+      size: 30961637
     outs:
     - path: metrics.json
       hash: md5
-      md5: 9ca2dbe7cfb068d538abe2095d4db205
-      size: 259
+      md5: ee0d201f6663e564938a37039fc4e678
+      size: 265

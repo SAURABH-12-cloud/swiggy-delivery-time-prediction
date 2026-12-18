@@ -3,12 +3,12 @@ data_preparation:
 
 model_building:
   Random_Forest:
-    n_estimators: 479
+    n_estimators: 50
     criterion: 'squared_error'
-    max_depth: 17
-    max_features: 1
-    min_samples_split: 9
+    max_depth: 20
+    max_features: 0.5
+    min_samples_split: 6
     min_samples_leaf: 2
-    max_samples: 0.6603673526197066
+    max_samples: 0.7603673526197066
     verbose: 1
     n_jobs: -1

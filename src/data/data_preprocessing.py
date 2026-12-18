@@ -3,7 +3,10 @@ import pandas as pd
 from pathlib import Path
 import os
 
-df = pd.read_csv('./data/external/swiggy.csv')
+def load_data(data_path: str) -> pd.DataFrame:
+    return pd.read_csv(data_path)
+
+
 columns_to_drop =  ['rider_id',
                     'restaurant_latitude',
                     'restaurant_longitude',
@@ -179,21 +182,32 @@ def drop_columns(data: pd.DataFrame, columns: list) -> pd.DataFrame:
     df = data.drop(columns=columns)
     return df
 
-def perform_data_cleaning(data: pd.DataFrame, saved_data_path: Path) -> None:
-    
-    df_cleaned = (
-        data
-        .pipe(change_column_names)
-        .pipe(data_cleaning)
-        .pipe(clean_lat_long)
-        .pipe(calculate_haversine_distance)
-        .pipe(create_distance_type)
-        .pipe(drop_columns,columns=columns_to_drop)
-    )
-    return df_cleaned
 
-    # save the data
-df_cleaned = perform_data_cleaning(df, Path("data/raw"))
-data_path = os.path.join("data", "raw")
-os.makedirs(data_path , exist_ok=True)
-df_cleaned.to_csv(os.path.join(data_path, "cleaned_data.csv"), index=False)
+
+def main():
+    df = load_data(data_path="./data/external/swiggy.csv")
+
+    change_cols=change_column_names(df)
+
+    cleaned_data = data_cleaning(change_cols)
+
+    cleaning_1=clean_lat_long(cleaned_data)
+
+    distance_data = calculate_haversine_distance(cleaning_1)
+
+    create_distance = create_distance_type(distance_data)
+
+    df_cleaned = drop_columns(create_distance,columns=columns_to_drop)
+
+    # Save cleaned data
+    data_path = os.path.join("data", "raw")
+
+    os.makedirs(data_path, exist_ok=True)
+
+    df_cleaned.to_csv(
+        os.path.join(data_path, "cleaned_data.csv"),
+        index=False
+)
+
+if __name__ == '__main__':
+    main()
